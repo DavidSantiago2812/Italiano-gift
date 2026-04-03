@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000 Frases en Italiano</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./Style/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🇮🇹 <span>Italiano</span></div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Buscar en italiano o español..." oninput="doSearch()">
+  </div>
+  <div class="count-badge" id="badge">Cargando...</div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main>
+    <div class="toolbar">
+      <div class="cat-title" id="cat-title">Todas las frases</div>
+      <button class="sort-btn active" id="sort-az" onclick="setSort('az')">A–Z</button>
+      <button class="sort-btn" id="sort-orig" onclick="setSort('orig')">Original</button>
+      <div class="view-btns">
+        <button class="view-btn active" id="v-grid" onclick="setView('grid')" title="Cuadrícula">⊞</button>
+        <button class="view-btn" id="v-list" onclick="setView('list')" title="Lista">☰</button>
+      </div>
+    </div>
+    <div id="cards-grid"></div>
+    <div class="pag-bar" id="pag"></div>
+  </main>
+</div>
+
+<script src="./js/app.js"></script>
+</body>
+</html>

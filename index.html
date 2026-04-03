@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mariana 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./Style/welcome.css">
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+<div class="stars" id="stars"></div>
+
+<div class="welcome-card">
+  <span class="cake-icon">🎂</span>
+
+  <div class="welcome-title">Feliz cumpleaños</div>
+  <span class="welcome-name">Mariana</span>
+
+  <div class="divider"></div>
+
+  <p class="welcome-msg">
+    Esto es para que te sientas más <em>cómoda en tu viaje</em> —<br>
+    que el Señor guíe y bendiga tu vida.
+  </p>
+
+  <p class="welcome-psdt">
+    <strong>P.D.:</strong> el resto del regalo es el lunes 
+  </p>
+
+  <a class="enter-btn" href="frases.html">
+    Ver frases en italiano &nbsp;🇮🇹
+  </a>
+</div>
+
+<script>
+  const colors = ["#c9a84c","#e8c97a","#fff8e7","#f0c060","#ffe08a","#d4af6a"];
+  const confettiEl = document.getElementById("confetti");
+  for (let i = 0; i < 55; i++) {
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6+Math.random()*6}px;
+      height:${10+Math.random()*8}px;
+      animation-duration:${3+Math.random()*4}s;
+      animation-delay:-${Math.random()*5}s;
+      border-radius:${Math.random()>0.5?"50%":"2px"};
+    `;
+    confettiEl.appendChild(el);
+  }
+
+  const starsEl = document.getElementById("stars");
+  const starChars = ["✨","⭐","🌟","💛"];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement("span");
+    s.className = "star";
+    s.textContent = starChars[Math.floor(Math.random()*starChars.length)];
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-duration:${2+Math.random()*3}s;
+      animation-delay:-${Math.random()*3}s;
+      font-size:${0.7+Math.random()*1.1}rem;
+    `;
+    starsEl.appendChild(s);
+  }
+</script>
+</body>
+</html>
